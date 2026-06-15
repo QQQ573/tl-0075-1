@@ -98,3 +98,17 @@ cd frontend
 npm install
 npm run dev
 ```
+
+## 自动化测试
+
+后端使用 pytest + FastAPI TestClient，数据层为独立临时 SQLite（不污染 `labubu.db`）。
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+pytest tests -v                      # 跑完整套件
+pytest tests/test_items.py -v        # 仅藏品模块
+pytest tests -v --tb=short           # 简洁栈追踪
+```
+
+连续跑两次结果一致（每个测试函数独立建库/销毁）。用例矩阵见 [backend/tests/README.md](backend/tests/README.md)。
